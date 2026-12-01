@@ -1,5 +1,6 @@
 package ads.poo;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Usuario {
@@ -12,6 +13,20 @@ public class Usuario {
         this.id = contador ++;
         this.nome = nome;
         this.emprestimos = new ArrayList<>();
+    }
+
+    public boolean pegarLivro(Livro livro){
+        if(emprestimos.size() > 3){
+            throw new BibliotecaException("Você não pode pegar mais livros!");
+        }
+        for(Emprestimo emprestimo : emprestimos){
+            if (emprestimo.getLivro().equals(livro)){
+                throw new BibliotecaException("Você já possui esse livro!");
+            }
+        }
+        Emprestimo emprestimo = new Emprestimo(this, livro, LocalDate.now().plusDays(14));
+        emprestimos.add(emprestimo);
+        return true;
     }
 
     public int getId() {
