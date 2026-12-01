@@ -15,18 +15,30 @@ public class Usuario {
         this.emprestimos = new ArrayList<>();
     }
 
-    public boolean pegarLivro(Livro livro){
-        if(emprestimos.size() > 3){
-            throw new BibliotecaException("Você não pode pegar mais livros!");
-        }
-        for(Emprestimo emprestimo : emprestimos){
-            if (emprestimo.getLivro().equals(livro)){
-                throw new BibliotecaException("Você já possui esse livro!");
+    public boolean pegarLivro(Livro livro) throws BibliotecaException{
+        try {
+            if(emprestimos.size() >= 3){
+                throw new BibliotecaException("Você não pode pegar mais livros!");
             }
+            for(Emprestimo emprestimo : emprestimos){
+                if (emprestimo.getLivro().equals(livro)){
+                    throw new BibliotecaException("Você já possui esse livro!");
+                }
+            }
+            Emprestimo emprestimo = new Emprestimo(this, livro, LocalDate.now().plusDays(14));
+            emprestimos.add(emprestimo);
+            return true;
+        } catch (BibliotecaException e) {
+            throw new BibliotecaException("Erro: " + e.getCause());
         }
-        Emprestimo emprestimo = new Emprestimo(this, livro, LocalDate.now().plusDays(14));
-        emprestimos.add(emprestimo);
-        return true;
+    }
+
+    public boolean devolverLivro() throws BibliotecaException{
+        try {
+
+        }catch (BibliotecaException e){
+            throw new BibliotecaException("Erro: " + e.getCause());
+        }
     }
 
     public int getId() {

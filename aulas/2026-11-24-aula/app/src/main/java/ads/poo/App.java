@@ -3,12 +3,59 @@
  */
 package ads.poo;
 
+import java.util.Scanner;
+
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+    private Scanner leia = new Scanner(System.in);
+    private Biblioteca biblioteca = new Biblioteca();
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        App app = new App();
+        int opcao;
+
+        do {
+            opcao = app.menu();
+            try {
+                switch (opcao) {
+//                    case 1 -> app.cadastrarLivro();
+//                    case 2 -> app.listarLivros();
+//                    case 3 -> app.pesquisarLivro();
+//                    case 4 -> app.editarLivro();
+//                    case 5 -> app.removerLivro();
+//                    case 6 -> app.cadastrarUsuario();
+//                    case 7 -> app.listarUsuarios();
+//                    case 8 -> app.realizarEmprestimo();
+//                    case 9 -> app.registrarDevolucao();
+                    case 0 -> System.out.println("Encerrando...");
+                    default -> System.out.println("Opção inválida.");
+                }
+            } catch (BibliotecaException e) {
+                System.out.println("Não foi possível concluir a operação: " + e.getMessage());
+            }
+
+        } while (opcao != 0);
+
+        app.leia.close();
+    }
+
+    private int menu() {
+        System.out.println("\n*************** Menu Biblioteca ***************");
+        System.out.println("1 - Cadastrar livro");
+        System.out.println("2 - Listar livros");
+        System.out.println("3 - Pesquisar livro por ISBN");
+        System.out.println("4 - Editar livro");
+        System.out.println("5 - Remover livro");
+        System.out.println("6 - Cadastrar usuário");
+        System.out.println("7 - Listar usuários");
+        System.out.println("8 - Realizar empréstimo");
+        System.out.println("9 - Registrar devolução");
+        System.out.println("0 - Sair");
+        System.out.print("Escolha uma opção: ");
+
+        try {
+            return Integer.parseInt(leia.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 }

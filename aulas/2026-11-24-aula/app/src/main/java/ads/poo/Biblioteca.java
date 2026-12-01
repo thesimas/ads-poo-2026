@@ -5,28 +5,58 @@ import java.util.HashMap;
 import java.util.logging.Handler;
 
 public class Biblioteca {
-    private HashMap<Integer, Usuario> cliente;
+    private HashMap<Integer, Usuario> usuarios;
     private HashMap<String, Livro> livros;
 
     public Biblioteca() {
-        this.cliente = new HashMap<>();
+        this.usuarios = new HashMap<>();
         this.livros = new HashMap<>();
     }
 
-    public boolean addLivro(Livro livro) {
-        if(livros.get(livro.getIsbn()) != null){
-            livros.put(livro.getIsbn(), livro);
-            return true;
+    public boolean cadastrarLivro(Livro livro) throws BibliotecaException{
+        if (livro == null) {
+            throw new BibliotecaException("O livro não pode ser nulo.");
         }
-        return false;
+
+        if (livros.containsKey(livro.getIsbn())) {
+            throw new BibliotecaException("Já existe um livro com esse ISBN.");
+        }
+
+        livros.put(livro.getIsbn(), livro);
+        return true;
     }
 
     public boolean removerLivro(Livro livro){
-        if(livros.get(livro.getIsbn()) != null){
-            livros.remove(livro.getIsbn(), livro);
-            return true;
+        if (livro == null) {
+            throw new BibliotecaException("O livro não pode ser nulo.");
         }
-        return false;
+
+        if (!livros.containsKey(livro.getIsbn())) {
+            throw new BibliotecaException("Não existe um livro com esse ISBN em nosso banco de dados.");
+        }
+
+        livros.remove(livro.getIsbn());
+        return true;
+    }
+
+    public boolean atualizarLivro(Livro livro){
+        if (livro == null) {
+            throw new BibliotecaException("O livro não pode ser nulo.");
+        }
+
+        if (!livros.containsKey(livro.getIsbn())) {
+            throw new BibliotecaException("Não existe um livro com esse ISBN em nosso banco de dados.");
+        }
+
+        livros.remove(livro.getIsbn());
+        return true;
+    }
+
+    public boolean buscarLivro(String isbn){
+
+    }
+
+    public boolean cadastrarUsuario(String nome) throws BibliotecaException{
     }
 
 
